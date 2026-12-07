@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace S3_Local_Index\Config;
 
 use S3_Local_Index\HookableInterface;
