@@ -2,7 +2,7 @@
 
 namespace S3_Local_Index\Config;
 
-use S3_Local_Index\Config\ConfigInterface;
+
 use WpService\Contracts\ApplyFilters;
 
 /**

@@ -51,7 +51,7 @@ class AppTest extends TestCase
             [
                 'addAction' => true,
                 'addFilter' => true,
-                'applyFilters' => function ($filter, $default) {
+                'applyFilters' => static function ($filter, $default) {
                     return $default;
                 },
             ],

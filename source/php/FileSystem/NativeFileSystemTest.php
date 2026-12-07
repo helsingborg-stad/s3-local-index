@@ -18,7 +18,7 @@ class NativeFileSystemTest extends TestCase
         $this->testFile = $this->testDir . '/test-file.txt';
 
         if (!is_dir($this->testDir)) {
-            mkdir($this->testDir, 0777, true);
+            mkdir($this->testDir, 0o777, true);
         }
     }
 
