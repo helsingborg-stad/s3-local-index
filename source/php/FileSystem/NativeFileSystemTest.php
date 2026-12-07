@@ -16,7 +16,7 @@ class NativeFileSystemTest extends TestCase
         parent::setUp();
         $this->testDir = sys_get_temp_dir() . '/s3-index-test-' . uniqid();
         $this->testFile = $this->testDir . '/test-file.txt';
-        
+
         if (!is_dir($this->testDir)) {
             mkdir($this->testDir, 0777, true);
         }
@@ -93,7 +93,7 @@ class NativeFileSystemTest extends TestCase
         $content = 'test content';
 
         $result = $fileSystem->filePutContents($this->testFile, $content);
-        
+
         $this->assertIsInt($result);
         $this->assertGreaterThan(0, $result);
         $this->assertEquals($content, file_get_contents($this->testFile));
@@ -106,7 +106,7 @@ class NativeFileSystemTest extends TestCase
         file_put_contents($this->testFile, 'test content');
 
         $result = $fileSystem->unlink($this->testFile);
-        
+
         $this->assertTrue($result);
         $this->assertFalse(file_exists($this->testFile));
     }
@@ -117,7 +117,7 @@ class NativeFileSystemTest extends TestCase
         $fileSystem = new NativeFileSystem();
 
         $tempDir = $fileSystem->getTempDir();
-        
+
         $this->assertIsString($tempDir);
         $this->assertTrue(is_dir($tempDir));
     }
@@ -129,7 +129,7 @@ class NativeFileSystemTest extends TestCase
         $fileSystem = new NativeFileSystem($config);
 
         $cacheDir = $fileSystem->getCacheDir();
-        
+
         $this->assertEquals($this->testDir, $cacheDir);
     }
 
@@ -139,17 +139,17 @@ class NativeFileSystemTest extends TestCase
         $fileSystem = new NativeFileSystem();
 
         $cacheDir = $fileSystem->getCacheDir();
-        
+
         $this->assertEquals(sys_get_temp_dir(), $cacheDir);
     }
 
     private function getConfig(): ConfigInterface
     {
         return new class($this->testDir) implements ConfigInterface {
-            public function __construct(private string $cacheDir)
-            {
-            }
-            
+            public function __construct(
+                private string $cacheDir,
+            ) {}
+
             public function isEnabled(): bool
             {
                 return true;
@@ -173,6 +173,11 @@ class NativeFileSystemTest extends TestCase
             public function getCacheFileName(string $path): string
             {
                 return 'index_' . md5($path) . '.json';
+            }
+
+            public function isDebugEnabled(): bool
+            {
+                return false;
             }
         };
     }
