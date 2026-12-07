@@ -4,8 +4,8 @@ namespace S3_Local_Index;
 
 use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
-use WpService\Implementations\FakeWpService;
 use S3_Local_Index\Config\ConfigInterface;
+use WpService\Implementations\FakeWpService;
 
 class AppTest extends TestCase
 {
@@ -49,22 +49,22 @@ class AppTest extends TestCase
     {
         return new FakeWpService(
             [
-            'addAction' => true,
-            'addFilter' => true,
-            'applyFilters' => function ($filter, $default) {
-                return $default; 
-            }
-            ]
+                'addAction' => true,
+                'addFilter' => true,
+                'applyFilters' => static function ($filter, $default) {
+                    return $default;
+                },
+            ],
         );
     }
 
     private function getConfig(bool $enabled = true): ConfigInterface
     {
         return new class($enabled) implements ConfigInterface {
-            public function __construct(private bool $enabled)
-            {
-            }
-            
+            public function __construct(
+                private bool $enabled,
+            ) {}
+
             public function isEnabled(): bool
             {
                 return $this->enabled;
@@ -83,6 +83,11 @@ class AppTest extends TestCase
             public function getCacheDirectory(): string
             {
                 return sys_get_temp_dir() . '/test-cache';
+            }
+
+            public function isDebugEnabled(): bool
+            {
+                return false;
             }
         };
     }
