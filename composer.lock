@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "1b07cae689e1a242f7f530a99136b3c0",
+    "content-hash": "8152adddae952df3787f79aac019ecd0",
     "packages": [
         {
             "name": "helsingborg-stad/wpservice",
